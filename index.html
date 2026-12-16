@@ -305,7 +305,11 @@ async function initFirebase(){
         const c = await F.getDoc(D('config', 'main'));
         if (!c.exists()) await bootstrap();
         subscribe();
-      } catch(e) { fbErr(e); }
+      } catch(e) {
+        // الدخول بالدعوة فقط: رقم لم يضفه مدير لا يدخل
+        if (e && e.code === 'permission-denied') { me = null; S.ready = true; A.signOut(FB.auth).catch(() => {}); render(); toast('رقمك غير مسجّل بعد. اطلب من مدير الصفحة أن يضيفك، ثم ادخل من جديد.'); return; }
+        fbErr(e);
+      }
     });
   } catch(e) { S.ready = true; render(); fbErr(e); }
 }
