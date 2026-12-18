@@ -255,11 +255,101 @@ html,body{background:radial-gradient(120% 60% at 50% 0%,#fffaf0 0%,#f5eedd 60%,#
 .brand .me{min-width:0;flex:1}.brand .me span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .verse .ref{margin-top:4px}
 .toast{visibility:hidden}.toast.on{visibility:visible}
+
+/* ===== أقرب للصورة (نسخة ٢) ===== */
+.brand{display:grid;grid-template-columns:auto 1fr auto;align-items:center;padding:14px 16px 4px}
+.brand .bell{position:relative}
+.brand .bell i{position:absolute;top:-3px;left:-3px;background:#d64535;color:#fff;font-style:normal;font-size:11px;font-weight:800;border-radius:99px;min-width:18px;height:18px;display:grid;place-items:center;border:2px solid #fffdf7}
+.logo-c{text-align:center;color:var(--g1)}
+.lc-row{display:flex;align-items:center;justify-content:center;gap:6px}
+.lc-ic{width:34px;height:34px}
+.logo-c b{font-size:24px;font-weight:800;background:linear-gradient(180deg,#1d6655,#0c372e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo-c small{display:block;font-size:12px;color:var(--gold3);font-weight:700;margin-top:-2px}
+.orn{height:10px;margin:6px auto;width:150px;background:
+  radial-gradient(circle,var(--gold2) 2.5px,transparent 3px) center/10px 10px no-repeat,
+  linear-gradient(90deg,transparent,var(--gold2) 30%,transparent 46%,transparent 54%,var(--gold2) 70%,transparent) center/100% 1px no-repeat}
+.orn.sm{width:90px;margin:3px auto 0}
+.acct{display:flex;align-items:center;gap:7px;background:none;border:0;color:var(--g1);font-weight:800;font-size:14px;max-width:130px}
+.acct span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct .av{width:42px;height:42px;font-size:17px;border:2.5px solid var(--gold2);background:#fff;color:var(--g2);box-shadow:0 3px 8px rgba(0,0,0,.12)}
+.hero-h{padding:14px 14px 12px}
+.hero-h .htop{display:flex;gap:8px;justify-content:flex-start;align-items:center;margin-bottom:0;position:absolute;top:12px;left:12px;z-index:2;flex-direction:row-reverse}
+.hrow{display:flex;gap:10px;align-items:center}
+.harch{flex:none;width:132px;text-align:center;position:relative}
+.harch .ring{width:128px;height:150px;border-radius:64px 64px 20px 20px;padding:5px;margin:0 auto;
+  background:linear-gradient(160deg,#fff2c6,#d9b05a 35%,#8f6420 65%,#f0d48a);box-shadow:0 0 0 2px rgba(233,201,122,.35),0 0 26px rgba(233,201,122,.45),0 10px 22px rgba(0,0,0,.35)}
+.harch .ring .in{width:100%;height:100%;border-radius:59px 59px 16px 16px;overflow:hidden;display:grid;place-items:center;color:var(--gold1);
+  background:radial-gradient(circle at 50% 35%,#2c7d68,#0c372e 75%)}
+.harch .ring img{width:100%;height:100%;object-fit:cover}
+.harch .ring svg{width:50%;height:50%}
+.harch .tag{display:inline-block;margin-top:-14px;position:relative;background:linear-gradient(180deg,#fff3cf,#dcb664);color:#4d3509;font-size:12.5px;font-weight:800;border-radius:10px;padding:4px 14px;border:1px solid #a77b2c;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.harch .more{display:flex;justify-content:center;gap:6px;margin-top:6px}
+.mini-arch{width:40px;height:48px;border-radius:20px 20px 8px 8px;overflow:hidden;border:2px solid var(--gold1);background:radial-gradient(circle at 50% 35%,#2c7d68,#0c372e 75%);display:grid;place-items:center;color:var(--gold1);box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.mini-arch img{width:100%;height:100%;object-fit:cover}.mini-arch svg{width:60%;height:60%}
+.htext{flex:1;min-width:0;text-align:center;padding-top:30px}
+.hero-h h1{font-size:24px;line-height:1.5;margin:4px 0 0}
+.hero-h h1.sm{font-size:19px}
+.hero-h h1 .t{font-size:.78em}
+.hero-h .orn{width:120px;margin:4px auto}
+.hero-h .pray{font-size:13.5px}
+.hpills{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.hp{display:inline-flex;align-items:center;gap:5px;font-size:12px;border:1px solid rgba(233,201,122,.55);border-radius:99px;padding:4px 10px;color:#fff6d8;background:rgba(0,0,0,.12)}
+.hp svg{width:14px;height:14px;color:var(--gold1)}
+.hcorner{position:absolute;left:-6px;top:-6px;opacity:.55}
+.hl{width:90px;height:90px}
+.hero-h .hstats b{font-size:25px;background:linear-gradient(180deg,#fff6d8,#e2bd68);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-h .hstats span{display:inline-flex;align-items:center;gap:4px}
+.hero-h .hstats span svg{width:16px;height:16px;color:var(--gold1)}
+.verse{padding:10px 12px;position:relative;overflow:hidden}
+.verse .vart{position:relative;width:92px;height:84px;flex:none}
+.va1{position:absolute;width:84px;height:84px;right:0;bottom:-6px}
+.va2{position:absolute;width:40px;height:56px;left:-6px;top:0}
+.verse .lbl span{display:inline-flex;align-items:center;gap:8px}
+.verse .lbl span::before,.verse .lbl span::after{content:"";width:26px;height:1px;background:var(--gold2)}
+.verse .ay{font-size:22px}
+.acts{gap:9px}
+.act{padding:6px 6px 10px;border-radius:18px;min-height:178px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden}
+.act .art{width:84%;height:auto;aspect-ratio:1;max-width:92px;margin-bottom:2px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.act b{font-size:15px;color:#fff6d8;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.act small{color:rgba(255,255,255,.82);font-size:11.5px;line-height:1.4;margin-top:2px}
+.act .cline{margin-top:5px;font-size:12px;font-weight:800;color:var(--gold1)}
+.act .cline i{font-style:normal;display:inline-block;border:1px solid rgba(233,201,122,.6);border-radius:99px;padding:2px 10px;background:rgba(0,0,0,.15)}
+.act:nth-child(6n+4){background:radial-gradient(80% 60% at 50% 25%,#fff8e4,transparent 70%),linear-gradient(170deg,#f3e6c4,#d9c08a);border-color:#d6b46a}
+.act:nth-child(6n+4) b{color:#0f3d33;text-shadow:none}.act:nth-child(6n+4) small{color:#5d4a20}.act:nth-child(6n+4) .cline{color:#7a5410}
+.act:nth-child(6n+4) .cline i{border-color:#b98d3a;background:rgba(255,255,255,.4)}
+.gift-banner{position:relative;overflow:hidden;align-items:stretch;padding:16px 16px 16px 8px}
+.gift-banner .tx p{margin:0 0 10px;font-size:12.5px;opacity:.88;line-height:1.6}
+.gift-banner .tx b{font-size:22px;margin:2px 0 4px;background:linear-gradient(180deg,#fff6d8,#e2bd68);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gart{position:relative;width:132px;flex:none}
+.g1{position:absolute;width:96px;height:96px;left:16px;top:4px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+.g2{position:absolute;width:42px;height:62px;left:-6px;top:-4px}
+.g3{position:absolute;width:58px;height:58px;left:70px;top:58px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+.gpill{position:absolute;bottom:-4px;left:0;right:6px;font-size:10.5px;border:1px solid rgba(233,201,122,.6);border-radius:99px;padding:3px 6px;background:rgba(0,0,0,.3);color:#fff6d8;display:flex;align-items:center;gap:4px;justify-content:center;white-space:nowrap}
+.gpill svg{width:12px;height:12px;color:var(--gold1)}
+.recent .ri .rc{background:radial-gradient(circle,#eaf3ee,#d5e8de);padding:2px}
+.rart{width:42px;height:42px}
+.sec-card{display:flex;gap:12px;align-items:center;text-align:right}
+.sc-frames{display:flex;flex-direction:column;gap:6px;flex:none}
+.sc-frames .mini-arch{width:62px;height:74px;border-radius:31px 31px 12px 12px;border-width:3px}
+.sc-frames .mini-arch + .mini-arch{width:46px;height:54px;margin:0 auto}
+.sc-body{flex:1;min-width:0}
+.sc-k{color:var(--gold1);font-size:12.5px;font-weight:700}
+.nav{display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4px}
+.nav button{font-size:11.5px}
+.nav button:not(.mid) svg{width:26px;height:26px}
+.nav button.on svg{width:40px;height:40px}
+.nav .mid .bub{width:70px;height:70px;margin:-38px auto 0}
+.logo-c b{white-space:nowrap;font-size:22px}.lc-ic{width:30px;height:30px;flex:none}
+.hero-h .htop ~ .hrow .htext{padding-top:42px}
+.htext .kicker{font-size:13px;white-space:nowrap}.htext .kicker::before,.htext .kicker::after{width:14px}
+@media (max-width:370px){.harch{width:110px}.harch .ring{width:106px;height:128px}.hero-h h1{font-size:20px}.act{min-height:160px}}
+
 @media (max-width:370px){.acts{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:20px}}
 </style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
+<div id="svgdefs"></div>
 <div class="sheet-bg" id="sheetBg"></div>
 <div class="sheet" id="sheet"></div>
 <div class="toast" id="toast"></div>
@@ -308,6 +398,32 @@ const ICONS = {
   cam:'<path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'
 };
 const ic = (n, c='i') => `<svg class="${c}" viewBox="0 0 24 24">${ICONS[n]||ICONS.star}</svg>`;
+
+/* ============ رسومات ذهبية ============ */
+const DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2c6"/><stop offset=".45" stop-color="#e2bd68"/><stop offset="1" stop-color="#9c6f24"/></linearGradient>
+<linearGradient id="gGoldV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4d2"/><stop offset=".5" stop-color="#ddb35a"/><stop offset="1" stop-color="#8f6420"/></linearGradient>
+<linearGradient id="gPage" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf5"/><stop offset="1" stop-color="#efe2c2"/></linearGradient>
+<linearGradient id="gGreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f9a7f"/><stop offset="1" stop-color="#0f4a3c"/></linearGradient>
+<radialGradient id="gGlow"><stop offset="0" stop-color="#fff6d6" stop-opacity=".95"/><stop offset=".4" stop-color="#f3d27f" stop-opacity=".45"/><stop offset="1" stop-color="#f3d27f" stop-opacity="0"/></radialGradient>
+</defs></svg>`;
+const SH = 'filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))';
+const ART = {
+  book:`<ellipse cx="50" cy="58" rx="46" ry="34" fill="url(#gGlow)"/><path d="M6 72Q28 62 50 74Q72 62 94 72V80Q72 70 50 82Q28 70 6 80Z" fill="url(#gGold)"/><path d="M10 30Q30 20 50 32V74Q30 62 10 70Z" fill="url(#gPage)" stroke="#c9a052" stroke-width="1"/><path d="M90 30Q70 20 50 32V74Q70 62 90 70Z" fill="url(#gPage)" stroke="#c9a052" stroke-width="1"/><g stroke="#c9a052" stroke-width="1.4" stroke-linecap="round" opacity=".8"><path d="M18 36Q30 31 43 38M18 44Q30 39 43 46M18 52Q30 47 43 54M57 38Q70 31 82 36M57 46Q70 39 82 44M57 54Q70 47 82 52"/></g><path d="M50 32V74" stroke="#9c6f24" stroke-width="1.5"/><path d="M50 74l-3 14 3-3 3 3z" fill="#1f6b5a"/>`,
+  quran:`<ellipse cx="50" cy="50" rx="46" ry="38" fill="url(#gGlow)"/><path d="M22 90L62 50M78 90L38 50" stroke="#7a4f1c" stroke-width="7" stroke-linecap="round"/><path d="M22 90L62 50M78 90L38 50" stroke="#b47a3a" stroke-width="3" stroke-linecap="round"/><path d="M8 52Q29 40 50 54Q71 40 92 52L90 60Q70 50 50 62Q30 50 10 60Z" fill="url(#gGold)"/><path d="M12 28Q31 16 50 30V56Q31 44 12 54Z" fill="url(#gPage)" stroke="#c9a052"/><path d="M88 28Q69 16 50 30V56Q69 44 88 54Z" fill="url(#gPage)" stroke="#c9a052"/><g stroke="#c9a052" stroke-width="1.2" opacity=".8"><path d="M19 33Q31 27 44 35M19 40Q31 34 44 42M56 35Q69 27 81 33M56 42Q69 34 81 40"/></g>`,
+  scroll:`<ellipse cx="50" cy="50" rx="44" ry="40" fill="url(#gGlow)"/><rect x="24" y="22" width="52" height="58" rx="4" fill="url(#gPage)" stroke="#c9a052" stroke-width="1.5"/><rect x="16" y="14" width="68" height="12" rx="6" fill="url(#gGold)"/><rect x="16" y="76" width="68" height="12" rx="6" fill="url(#gGold)"/><g stroke="#c9a052" stroke-width="1.6" stroke-linecap="round"><path d="M33 38h34M33 47h34M33 56h34M33 65h22"/></g><circle cx="16" cy="20" r="4" fill="#9c6f24"/><circle cx="84" cy="20" r="4" fill="#9c6f24"/><circle cx="16" cy="82" r="4" fill="#9c6f24"/><circle cx="84" cy="82" r="4" fill="#9c6f24"/>`,
+  dome:`<ellipse cx="50" cy="55" rx="48" ry="40" fill="url(#gGlow)"/><rect x="12" y="34" width="7" height="54" fill="url(#gPage)" stroke="#c9a052"/><path d="M11 34L15.5 18L20 34Z" fill="url(#gGold)"/><rect x="81" y="34" width="7" height="54" fill="url(#gPage)" stroke="#c9a052"/><path d="M80 34L84.5 18L89 34Z" fill="url(#gGold)"/><rect x="24" y="58" width="52" height="30" fill="url(#gPage)" stroke="#c9a052"/><path d="M27 58Q27 30 50 26Q73 30 73 58Z" fill="url(#gGreen)" stroke="#c9a052" stroke-width="1.5"/><path d="M50 26V14" stroke="#c9a052" stroke-width="2"/><path d="M52 8a5 5 0 1 0 0 8a4 4 0 1 1 0-8z" fill="url(#gGold)"/><path d="M44 88V74a6 6 0 0 1 12 0v14Z" fill="#1f6b5a"/><path d="M30 70a3 3 0 0 1 6 0v6h-6zM64 70a3 3 0 0 1 6 0v6h-6z" fill="#1f6b5a"/>`,
+  people:`<ellipse cx="50" cy="56" rx="44" ry="42" fill="url(#gGlow)"/><path d="M50 6v8" stroke="#9c6f24" stroke-width="2"/><circle cx="50" cy="6" r="3" fill="none" stroke="#9c6f24" stroke-width="2"/><path d="M36 22h28l-4-8H40z" fill="url(#gGold)"/><path d="M34 22h32v6H34zM32 76h36v8H32z" fill="url(#gGoldV)"/><path d="M36 28h28v48H36z" fill="#fff3c9" opacity=".9"/><path d="M36 28h28v48H36z" fill="none" stroke="url(#gGold)" stroke-width="3"/><path d="M50 28v48M36 44h28M36 60h28" stroke="url(#gGold)" stroke-width="2"/><ellipse cx="50" cy="55" rx="6" ry="9" fill="#ffd66b"/><ellipse cx="50" cy="57" rx="3" ry="5" fill="#fff"/><path d="M40 84h20l-4 6H44z" fill="url(#gGold)"/>`,
+  mat:`<ellipse cx="50" cy="54" rx="44" ry="42" fill="url(#gGlow)"/><g transform="rotate(-8 50 55)"><path d="M48 82C40 82 30 76 28 64L22 40c-1-4 4-6 6-2l6 14 2-30c0-4 6-4 6 0l2 24c0 3 4 4 4 1z" fill="url(#gGold)" stroke="#8f6420" stroke-width="1.2"/></g><g transform="rotate(8 50 55)"><path d="M52 82C60 82 70 76 72 64L78 40c1-4-4-6-6-2l-6 14-2-30c0-4-6-4-6 0l-2 24c0 3-4 4-4 1z" fill="url(#gGold)" stroke="#8f6420" stroke-width="1.2"/></g><path d="M50 30v52" stroke="#8f6420" stroke-width="1.2" opacity=".6"/>`,
+  beads:`<ellipse cx="50" cy="48" rx="46" ry="40" fill="url(#gGlow)"/>${Array.from({length:22},(_,i)=>{const a=-Math.PI/2+i*2*Math.PI/23;return `<circle cx="${(50+30*Math.cos(a)).toFixed(1)}" cy="${(40+24*Math.sin(a)).toFixed(1)}" r="5.2" fill="url(#gGold)" stroke="#8f6420" stroke-width=".6"/>`}).join('')}<circle cx="50" cy="66" r="6" fill="url(#gGoldV)" stroke="#8f6420" stroke-width=".8"/><path d="M50 72v6" stroke="#8f6420" stroke-width="2.5"/><path d="M50 76l-8 18h16z" fill="url(#gGoldV)" stroke="#8f6420" stroke-width=".8"/><path d="M46 80l-2 13M50 80v14M54 80l2 13" stroke="#8f6420" stroke-width=".7"/>`,
+  moon:`<ellipse cx="50" cy="50" rx="46" ry="44" fill="url(#gGlow)"/><path d="M60 12a38 38 0 1 0 0 76a30 30 0 1 1 0-76z" fill="url(#gGold)" stroke="#8f6420" stroke-width="1"/><path d="M70 34l3.5 7.5 8 1-6 5.5 1.5 8-7-4-7 4 1.5-8-6-5.5 8-1z" fill="url(#gGoldV)" stroke="#8f6420" stroke-width=".8"/>`,
+  heart:`<ellipse cx="50" cy="52" rx="46" ry="42" fill="url(#gGlow)"/><path d="M50 88S12 64 12 38a19 19 0 0 1 38-6 19 19 0 0 1 38 6c0 26-38 50-38 50z" fill="url(#gGold)" stroke="#8f6420" stroke-width="1.2"/><path d="M50 74S26 58 26 40a11 11 0 0 1 24-4 11 11 0 0 1 24 4c0 18-24 34-24 34z" fill="none" stroke="#fff3cf" stroke-width="2" opacity=".7"/><path d="M80 66q12-10 10-26q-12 6-14 20M86 52l-6 6" fill="#3f9a7f" stroke="#1f6b5a" stroke-width="1"/>`,
+  star:`<ellipse cx="50" cy="50" rx="46" ry="44" fill="url(#gGlow)"/><polygon points="50,10 60,26 78,22 74,40 90,50 74,60 78,78 60,74 50,90 40,74 22,78 26,60 10,50 26,40 22,22 40,26" fill="url(#gGold)" stroke="#8f6420" stroke-width="1"/><circle cx="50" cy="50" r="13" fill="none" stroke="#fff3cf" stroke-width="2"/><circle cx="50" cy="50" r="5" fill="#fff3cf"/>`,
+  gift:`<ellipse cx="50" cy="56" rx="48" ry="42" fill="url(#gGlow)"/><rect x="14" y="44" width="72" height="46" rx="3" fill="url(#gGreen)" stroke="#c9a052" stroke-width="1.5"/><rect x="10" y="32" width="80" height="16" rx="3" fill="#1d6655" stroke="#c9a052" stroke-width="1.5"/><rect x="44" y="32" width="12" height="58" fill="url(#gGoldV)"/><path d="M50 32C36 10 18 18 26 28c4 5 16 4 24 4zM50 32C64 10 82 18 74 28c-4 5-16 4-24 4z" fill="url(#gGold)" stroke="#8f6420" stroke-width="1.2"/>`,
+  lantern:`<ellipse cx="50" cy="56" rx="44" ry="44" fill="url(#gGlow)"/><path d="M50 4v8" stroke="#9c6f24" stroke-width="2"/><path d="M38 22Q50 6 62 22z" fill="url(#gGold)"/><rect x="34" y="22" width="32" height="6" fill="url(#gGoldV)"/><path d="M36 28h28l-4 48H40z" fill="#fff0c0"/><path d="M36 28h28l-4 48H40zM50 28v48" fill="none" stroke="url(#gGold)" stroke-width="2.5"/><ellipse cx="50" cy="56" rx="6" ry="10" fill="#ffcf5a"/><rect x="36" y="76" width="28" height="7" fill="url(#gGoldV)"/>`
+};
+const art = (n, cls='art') => `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true">${ART[n] || ART.star}</svg>`;
+const ACT_SUB = {book:'تُهدى لروحهم', quran:'ضمن الختمة أو منفرداً', scroll:'يس • الملك • الواقعة', dome:'زيارة بالنيابة عنهم', people:'مجلس ذكر وعزاء', mat:'قضاء ما فاتهم', beads:'سبّح واهدِ الأجر', moon:'اللهم صلّ على محمد وآل محمد', heart:'صدقة جارية لهم'};
 
 /* ============ القرآن (نماذج) ============ */
 const SURAHS = [
@@ -358,11 +474,22 @@ let verseShift = 0;
 function verseCard(){
   const day = Math.floor((Date.now() - new Date().getTimezoneOffset()*60000) / 864e5);
   const v = VERSES[((day + verseShift) % VERSES.length + VERSES.length) % VERSES.length];
-  return `<div class="verse"><svg class="bk i" viewBox="0 0 24 24">${ICONS.open}</svg><div class="vt"><div class="lbl">آية اليوم</div><div class="ay">﴿${v[0]}﴾</div><div class="ref">${v[1]}</div></div><button class="nx" data-do="nextVerse" aria-label="آية أخرى">${ic('back')}</button></div>`;
+  return `<div class="verse"><div class="vart">${art('quran','va1')}${art('lantern','va2')}</div><div class="vt"><div class="lbl"><span>آية اليوم</span></div><div class="ay">﴿${v[0]}﴾</div><div class="ref">${v[1]}</div></div><button class="nx" data-do="nextVerse" aria-label="آية أخرى">${ic('back')}</button></div>`;
+}
+function brandBar(){
+  const n = isPA() ? (S.resets||[]).length : 0;
+  return `<div class="brand">
+    <button class="roundbtn bell" data-go="settings" aria-label="الإعدادات">${ic('bell')}${n ? `<i>${num(n)}</i>` : ''}</button>
+    <div class="logo-c"><div class="lc-row"><svg class="lc-ic" viewBox="0 0 100 100">${ART.moon}</svg><b>أعمال صالحة</b></div><small>لأرواح أحبّتنا</small><div class="orn sm"></div></div>
+    <button class="acct" data-do="logout" aria-label="خروج"><span>${esc(uname(me))}</span><div class="av">${esc((uname(me)||'؟')[0])}</div></button>
+  </div>`;
+}
+function heroStats(items){
+  return `<div class="hstats">${items.map(([v,l,i]) => `<div><b>${v}</b><span>${ic(i)} ${l}</span></div>`).join('')}</div>`;
 }
 function recentList(logs, s){
   return `<div class="recent">${logs.map(l => { const a = act(l.a); const ss = s || sec(l.s);
-    return `<div class="ri"><div class="rc">${ic(a.icon)}</div><div class="grow"><b>${esc(a.name)} · ${num(l.q)} ${esc(a.unit)}</b><span>${l.anon?'فاعل خير':esc(uname(l.p))} · ${ago(l.ts)}${ss && !s ? ' · ' + esc(ss.deceased.map(d=>d.name).join('، ')) : ''}</span></div><span class="done-pill">✓ تم الإهداء</span></div>`; }).join('')}</div>`;
+    return `<div class="ri"><div class="rc">${art(a.icon,'rart')}</div><div class="grow"><b>${esc(a.name)} · ${num(l.q)} ${esc(a.unit)}</b><span>${l.anon?'فاعل خير':esc(uname(l.p))} · ${ago(l.ts)}${ss && !s ? ' · ' + esc(ss.deceased.map(d=>d.name).join('، ')) : ''}</span></div><span class="done-pill">✓ تم الإهداء</span></div>`; }).join('')}</div>`;
 }
 const uid = () => Math.random().toString(36).slice(2, 9);
 function seed(){
@@ -562,14 +689,17 @@ function renderHome(){
   const list = mySections(); const t = totals(); const all = Object.values(t).reduce((a,b)=>a+b,0);
   const mine = S.logs.filter(l => l.p === me).reduce((a,l)=>a+l.q,0);
   const recent = S.logs.filter(l => list.some(s => s.id === l.s)).sort((a,b)=>b.ts-a.ts).slice(0,3);
-  return `<div class="brand">
-    <div class="me"><div class="av">${esc((uname(me)||'؟')[0])}</div><span>أهلاً ${esc(uname(me))}</span></div>
-    <div class="logo-t"><div><b>أعمال صالحة</b><small>لأرواح أحبّتنا</small></div>${STAR8.replace('style="width:58%;height:58%"','style="width:38px;height:38px"')}</div>
-    <button class="roundbtn" data-do="logout" aria-label="خروج">${ic('out')}</button></div>
-  <div class="hero">
-    <div class="kicker">تقبّل الله منكم</div>
-    <h1>أعمال صالحة لأرواح أحبّتنا</h1><p class="pray">وجعل ثوابها في ميزانهم</p>
-    <div class="hstats"><div><b>${num(all)}</b><span>عمل مُهدى</span></div><div><b>${num(t.juz||0)}</b><span>جزء قرآن</span></div><div><b>${num(mine)}</b><span>إهداءاتي</span></div></div>
+  return `${brandBar()}
+  <div class="hero hero-h">
+    <div class="hcorner">${art('lantern','hl')}</div>
+    <div class="htext" style="padding-left:0">
+      <div class="kicker">تقبّل الله منكم</div>
+      <h1>أعمال صالحة<br>لأرواح أحبّتنا</h1>
+      <div class="orn"></div>
+      <p class="pray">وجعل ثوابها في ميزانهم</p>
+      <div class="hpills"><span class="hp">${ic('people')} ${num(list.length)} ${list.length===1?'صفحة':'صفحات'}</span><span class="hp">${ic('heart')} في قلوبنا دائماً</span></div>
+    </div>
+    ${heroStats([[num(all),'عمل مُهدى','gift'],[num(t.juz||0),'جزء قرآن','book'],[num(mine),'إهداءاتي','heart']])}
   </div>
   ${verseCard()}
   <div class="content">
@@ -583,15 +713,16 @@ function renderHome(){
       <b>فاعل خير:</b> فعّله إذا لم تُرد أن يظهر اسمك.</div></details>
     ${isPA() && (S.resets||[]).length ? `<button class="sec-card" data-go="settings" style="background:var(--goldSoft);border-color:var(--gold)"><b>${num(S.resets.length)} ${S.resets.length>1?'طلبات':'طلب'} رمز سري جديد</b><div class="hint">اضغط للرد عليها من الإعدادات</div></button>` : ''}
     ${quickBar()}
-    ${list.length ? `<div class="shead"><h3>صفحات أحبّتنا</h3></div>` : ''}
+    ${list.length ? `<div class="shead"><h3>صفحات أحبّتنا</h3><span></span></div>` : ''}
     ${list.length ? '' : `<div class="card empty">لم تُضف بعد إلى أي صفحة.<br>اطلب من مدير الصفحة إضافة رقمك <b dir="ltr">${esc(me)}</b>، ثم أعد فتح الرابط.</div>`}
     ${list.map(s => { const tt = totals(s.id); const sum = Object.values(tt).reduce((a,b)=>a+b,0); const role = myRole(s);
       return `<button class="sec-card" data-go="sec" data-id="${s.id}">
-        <div class="sec-head"><div class="avatars">${s.deceased.slice(0,3).map(d=>avatar(d)).join('')}</div>
-        <div style="flex:1;min-width:0"><div class="sec-title">${esc(s.deceased.map(d=>d.t+' '+d.name).join('، '))}</div>
-        <div class="sec-sub">${num(s.members.length)} عضو ${role==='admin'?'· أنت مدير':''}</div></div></div>
+        <div class="sc-frames">${s.deceased.slice(0,3).map(d=>`<div class="mini-arch">${d.photo ? `<img src="${d.photo}" alt="">` : STAR8}</div>`).join('')}</div>
+        <div class="sc-body"><div class="sc-k">${s.deceased.length>1?'لأرواح':'لروح'}</div>
+        <div class="sec-title">${esc(s.deceased.map(d=>d.t+' '+d.name).join('، '))}</div>
+        <div class="sec-sub">${num(s.members.length)} عضو ${role==='admin'?'· أنت مدير':''}</div>
         <div class="stats-row"><span class="chip g">${num(sum)} عمل</span>${tt.fatiha?`<span class="chip">${num(tt.fatiha)} فاتحة</span>`:''}${tt.juz?`<span class="chip">${num(tt.juz)} جزء</span>`:''}</div>
-        <div class="go">ادخل وأهدِ عملاً ‹</div>
+        <div class="go">ادخل وأهدِ عملاً ‹</div></div>
       </button>`; }).join('')}
     ${isPA() ? `<button class="btn ghost" data-do="newSection">${'＋'} إضافة صفحة جديدة</button>` : ''}
     ${recent.length ? `<div class="shead" style="margin-top:18px"><h3>آخر الأعمال المهداة</h3></div>${recentList(recent)}` : ''}
@@ -611,20 +742,30 @@ function renderSection(){
   const tabs = [['acts','الأعمال'],['khatma','الختمة'],['quran','القرآن'],['feed','آخر الإهداءات'],['members','الأعضاء']];
   const ssum = Object.values(tt).reduce((a,b)=>a+b,0);
   const recent = S.logs.filter(l => l.s === s.id).sort((a,b)=>b.ts-a.ts).slice(0,3);
-  return `<div class="hero">
+  const d0 = s.deceased[0], more = s.deceased.slice(1);
+  return `${brandBar()}
+  <div class="hero hero-h">
     <div class="htop"><button class="hbtn" data-go="home" aria-label="رجوع">${ic('back')}</button>
-      <span class="role">${myRole(s)==='admin'||isPA() ? 'مدير' : 'عضو'}</span>
-      ${canManage(s) ? `<button class="hbtn" data-do="secSettings" aria-label="إعدادات">${ic('gear')}</button>` : '<span style="width:38px"></span>'}</div>
-    <div class="kicker">${s.deceased.length>1?'أعمال صالحة لأرواح':'أعمال صالحة لروح'}</div>
-    <div class="frames ${s.deceased.length>2?'many':''}">${s.deceased.map(d => `<div class="frame"><div class="ring"><div class="in">${d.photo ? `<img src="${d.photo}" alt="">` : STAR8}</div></div><span class="tag">${esc(d.t)}</span><div class="nm">${esc(d.name)}</div></div>`).join('')}</div>
-    <p class="pray">${s.deceased.length>1?'رحمهم الله، ولأرواحهم الفاتحة':(pron(s)==='لروحها'?'رحمها الله، ولروحها الفاتحة':'رحمه الله، ولروحه الفاتحة')}</p>
-    <div class="hstats"><div><b>${num(ssum)}</b><span>عمل مُهدى</span></div><div><b>${num(tt.fatiha||0)}</b><span>فاتحة</span></div><div><b>${num(tt.juz||0)}</b><span>جزء قرآن</span></div></div>
+      ${canManage(s) ? `<button class="hbtn" data-do="secSettings" aria-label="إعدادات">${ic('gear')}</button>` : ''}
+      <span class="role">${myRole(s)==='admin'||isPA() ? 'مدير' : 'عضو'}</span></div>
+    <div class="hrow">
+      <div class="harch"><div class="ring"><div class="in">${d0.photo ? `<img src="${d0.photo}" alt="">` : STAR8}</div></div><span class="tag">${s.deceased.length>1?'رحمهم الله':(pron(s)==='لروحها'?'رحمها الله':'رحمه الله')}</span>
+        ${more.length ? `<div class="more">${more.map(d => `<div class="mini-arch">${d.photo ? `<img src="${d.photo}" alt="">` : STAR8}</div>`).join('')}</div>` : ''}</div>
+      <div class="htext">
+        <div class="kicker">${s.deceased.length>1?'أعمال صالحة لأرواح':'أعمال صالحة لروح'}</div>
+        <h1 class="${s.deceased.length>2?'sm':''}">${s.deceased.map(d => `<span class="t">${esc(d.t)}</span> ${esc(d.name)}`).join('<br>')}</h1>
+        <div class="orn"></div>
+        <p class="pray">${s.deceased.length>1?'رحمهم الله وأسكنهم فسيح جناته':(pron(s)==='لروحها'?'رحمها الله وأسكنها فسيح جناته':'رحمه الله وأسكنه فسيح جناته')}</p>
+        <div class="hpills"><span class="hp">${ic('people')} ${num(s.members.length)} عضو</span><span class="hp">${ic('heart')} في قلوبنا دائماً</span></div>
+      </div>
+    </div>
+    ${heroStats([[num(ssum),'عمل مُهدى','gift'],[num(tt.fatiha||0),'فاتحة','book'],[num(tt.juz||0),'جزء قرآن','quran']])}
   </div>
   ${tab==='acts' ? verseCard() : ''}
   <div class="tabs">${tabs.map(([k,v]) => `<button class="tab ${tab===k?'on':''}" data-tab="${k}">${v}</button>`).join('')}</div>
   <div class="content">
-    ${tab==='acts' ? `${quickBar()}<div class="shead"><h3>${s.deceased.length>1?'أعمال تهديها لهم':(pron(s)==='لروحها'?'أعمال تهديها لها':'أعمال تهديها له')}</h3></div><div class="acts">${S.acts.map(a => `<button class="act" data-rec="${a.id}">${tt[a.id]?`<span class="cnt">${num(tt[a.id])}</span>`:''}<div class="ic">${ic(a.icon)}</div><b>${esc(a.name)}</b><small>اضغط للإهداء</small></button>`).join('')}</div>
-            <div class="gift-banner"><svg class="gi i" viewBox="0 0 24 24">${ICONS.gift}</svg><div class="tx"><small>إهداء عمل صالح</small><b>أهدِ نوراً يبقى</b><button class="btn gold" data-do="quickNav">${ic('gift')} ابدأ الإهداء الآن</button></div></div>
+    ${tab==='acts' ? `${quickBar()}<div class="shead"><h3>${s.deceased.length>1?'أعمال تهديها لهم':(pron(s)==='لروحها'?'أعمال تهديها لها':'أعمال تهديها له')}</h3></div><div class="acts">${S.acts.map(a => `<button class="act" data-rec="${a.id}">${art(a.icon)}<b>${esc(a.name)}</b><small>${esc(ACT_SUB[a.icon] || 'اضغط للإهداء')}</small><span class="cline">${tt[a.id] ? `${num(tt[a.id])} ${esc(a.unit)}` : '<i>أهدِ الآن ‹</i>'}</span></button>`).join('')}</div>
+            <div class="gift-banner"><div class="tx"><small>إهداء عمل صالح</small><b>أهدِ نوراً يبقى</b><p>اختر العمل وسجّله، فيصل ثوابه ${pron(s)} بإذن الله</p><button class="btn gold" data-do="quickNav">${ic('gift')} ابدأ الإهداء الآن ‹</button></div><div class="gart">${art('gift','g1')}${art('lantern','g2')}${art('quran','g3')}<span class="gpill">${ic('heart')} الأجر يصل بإذن الله</span></div></div>
             ${recent.length ? `<div class="shead"><h3>آخر الأعمال المهداة</h3><button data-tab="feed">عرض الكل ‹</button></div>${recentList(recent, s)}` : ''}
             ${canManage(s) ? `<button class="btn gold" style="margin-top:14px;display:flex;gap:8px;justify-content:center;align-items:center" data-do="groupMsg">${ic('wa')} رسالة لجروب العائلة</button>` : ''}` : ''}
     ${tab==='khatma' ? renderKhatma(s) : ''}
@@ -908,14 +1049,19 @@ function sentReset(p, name, pin){
 
 /* ============ العرض ============ */
 function render(){
-  const app = $('#app');
+  const app = $('#app'); const sd = $('#svgdefs'); if (sd && !sd.innerHTML) sd.innerHTML = DEFS;
   if (!S.ready) { app.innerHTML = '<div class="login center"><div class="logo">' + ic('book') + '</div><p class="hint">جارٍ التحميل…</p></div>'; return; }
   if (!me) { app.innerHTML = renderLogin(); return; }
   const qi = $('#quickIn'), qv = qi ? qi.value : '', qf = qi && document.activeElement === qi;
   let html = view.name==='sec' ? renderSection() : view.name==='settings' ? renderSettings() : renderHome();
-  html += `<nav class="nav"><button class="${view.name==='home'||view.name==='sec'?'on':''}" data-go="home">${ic('home')}الصفحات</button>
+  const ns = view.name==='sec' ? view.id : (mySections()[0]||{}).id, vt = view.tab || 'acts';
+  const on = k => (k==='home' && (view.name==='home' || (view.name==='sec' && !['khatma','quran'].includes(vt)))) || (k==='settings' && view.name==='settings') || (view.name==='sec' && vt===k) ? 'on' : '';
+  html += `<nav class="nav">
+    <button class="${on('home')}" data-go="home">${ic('home')}الرئيسية</button>
+    <button class="${on('khatma')}" ${ns ? `data-go="sec" data-id="${ns}" data-t="khatma"` : 'data-go="home"'}>${ic('quran')}الختمة</button>
     <button class="mid" data-do="quickNav"><span class="bub">${ic('gift')}</span>إهداء</button>
-    <button class="${view.name==='settings'?'on':''}" data-go="settings">${ic('gear')}الإعدادات</button></nav>`;
+    <button class="${on('quran')}" ${ns ? `data-go="sec" data-id="${ns}" data-t="quran"` : 'data-go="home"'}>${ic('book')}القرآن</button>
+    <button class="${on('settings')}" data-go="settings">${ic('gear')}الإعدادات</button></nav>`;
   app.innerHTML = html;
   const qn = $('#quickIn'); if (qn && qv) { qn.value = qv; if (qf) qn.focus(); }
 }
@@ -924,7 +1070,7 @@ function render(){
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-go],[data-do],[data-tab],[data-rec],[data-juz],[data-surah],[data-ayah],[data-rs],[data-rd],[data-q],[data-qs],[data-member],[data-person],[data-role],[data-icon],[data-tpl],[data-log],[data-actedit]');
   if (!el) return; const d = el.dataset;
-  if (d.go) return go({name:d.go, id:d.id});
+  if (d.go) return go({name:d.go, id:d.id, tab:d.t});
   if (d.tab) { view.tab = d.tab; return render(); }
   if (d.rec) return openRecord(d.rec);
   if (d.rs) { rec.s = d.rs; rec.d = null; return drawRecord(); }
