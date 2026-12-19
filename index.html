@@ -830,7 +830,9 @@ function formGroup(){
     <div class="field"><label>نص الرسالة (يمكنك تعديله)</label><textarea id="gText" rows="7" style="line-height:1.7">${esc(tplText(gm.kind, s, gm.act))}</textarea></div>
     <div class="row"><button class="btn" data-do="sendWa" style="display:flex;gap:8px;justify-content:center;align-items:center">${ic('wa')} واتساب</button>
     <button class="btn ghost" data-do="sendViber">فايبر</button></div>
-    <p class="hint">يفتح التطبيق والرسالة جاهزة. اختر جروب العائلة واضغط إرسال، فتصل للجميع.</p>`);
+    <div class="row" style="margin-top:12px"><button class="btn gold" data-do="copyMsg">نسخ الرسالة</button>
+    <button class="btn ghost" data-do="shareMsg">مشاركة…</button></div>
+    <p class="hint">يفتح التطبيق والرسالة جاهزة. اختر جروب العائلة واضغط إرسال. إذا كان عندك أكثر من واتساب ولم يظهر الذي تريده: اضغط "نسخ الرسالة" والصقها في أي واتساب، أو "مشاركة" لتختار من كل التطبيقات.</p>`);
 }
 function openExt(url){ const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); }
 
@@ -1185,6 +1187,14 @@ document.addEventListener('click', e => {
     case 'mTog': el.classList.toggle('on'); return;
     case 'groupMsg': gm = {kind:'fatiha', act:'fatiha'}; return formGroup();
     case 'sendWa': return openExt('https://wa.me/?text=' + encodeURIComponent($('#gText').value));
+    case 'copyMsg': { const t = $('#gText'); const v = t.value;
+      const done = () => toast('تم نسخ الرسالة. افتح الواتساب الذي تريده والصقها في الجروب');
+      const fall = () => { t.focus(); t.select(); try { document.execCommand('copy'); done(); } catch(_) { toast('تعذّر النسخ، حدّد النص وانسخه يدوياً'); } };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done, fall); else fall();
+      return; }
+    case 'shareMsg': { const v = $('#gText').value;
+      if (navigator.share) navigator.share({text: v}).catch(() => {}); else toast('المشاركة غير متاحة هنا، استعمل نسخ الرسالة');
+      return; }
     case 'sendViber': return openExt('viber://forward?text=' + encodeURIComponent($('#gText').value));
     case 'forgot': return formForgot();
     case 'sendForgot': { const n = $('#fName').value.trim(), raw = $('#fPhone').value;
