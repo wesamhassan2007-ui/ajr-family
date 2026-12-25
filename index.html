@@ -830,8 +830,8 @@ function formGroup(){
     <div class="field"><label>نص الرسالة (يمكنك تعديله)</label><textarea id="gText" rows="7" style="line-height:1.7">${esc(tplText(gm.kind, s, gm.act))}</textarea></div>
     <div class="row"><button class="btn" data-do="sendWa" style="display:flex;gap:8px;justify-content:center;align-items:center">${ic('wa')} واتساب</button>
     <button class="btn ghost" data-do="sendViber">فايبر</button></div>
-    <div class="row" style="margin-top:12px"><button class="btn gold" data-do="copyMsg">نسخ الرسالة</button>
-    <button class="btn ghost" data-do="shareMsg">مشاركة…</button></div>
+    <div class="row" style="margin-top:12px"><button class="btn gold" data-do="shareMsg">مشاركة…</button>
+    <button class="btn ghost" data-do="copyMsg">نسخ الرسالة</button></div>
     <p class="hint">يفتح التطبيق والرسالة جاهزة. اختر جروب العائلة واضغط إرسال. إذا كان عندك أكثر من واتساب ولم يظهر الذي تريده: اضغط "نسخ الرسالة" والصقها في أي واتساب، أو "مشاركة" لتختار من كل التطبيقات.</p>`);
 }
 function openExt(url){ const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); }
@@ -967,9 +967,10 @@ function renderSettings(){
       <div class="card"><div class="h2">أنواع الأعمال</div>
       ${S.acts.map(a=>`<div class="list-item" data-actedit="${a.id}" style="cursor:pointer"><div class="act" style="padding:0;border:0;box-shadow:none;background:none"><div class="ic" style="width:40px;height:40px;margin:0">${ic(a.icon)}</div></div><div class="grow"><b>${esc(a.name)}</b><div class="hint">الوحدة: ${esc(a.unit)}</div></div><span class="hint">تعديل</span></div>`).join('')}
       <button class="btn ghost" style="margin-top:10px" data-do="addAct">＋ إضافة عمل جديد</button></div>
-      <div class="card"><div class="h2">كل الأعضاء</div>${(() => { const ph = [...new Set(S.sections.flatMap(x => x.members.map(m => m.p)))];
+      <div class="card"><div class="row sb"><div class="h2" style="margin:0">كل الأعضاء</div><button class="btn sm" data-do="addMember">＋ إضافة عضو</button></div>${(() => { const ph = [...new Set(S.sections.flatMap(x => x.members.map(m => m.p)))];
         return ph.length ? ph.map(p => { const n = S.sections.filter(x => x.members.some(m => m.p === p)).length;
-          return `<div class="list-item"><div class="av sm">${esc(uname(p)[0])}</div><div class="grow"><b>${esc(uname(p))}</b><div class="hint">في ${num(n)} ${n > 1 ? 'صفحات' : 'صفحة'}</div></div>${p !== me ? `<button class="btn sm ghost" data-person="${esc(p)}">تعديل</button>` : ''}</div>`; }).join('') : '<div class="empty">لا أعضاء بعد</div>'; })()}</div>
+          return `<div class="list-item"><div class="av sm">${esc(uname(p)[0])}</div><div class="grow"><b>${esc(uname(p))}</b><div class="hint">في ${num(n)} ${n > 1 ? 'صفحات' : 'صفحة'}</div></div>${p !== me ? `<button class="btn sm ghost" data-person="${esc(p)}">تعديل</button>` : ''}</div>`; }).join('') : '<div class="empty">لا أعضاء بعد</div>'; })()}
+      <button class="btn ghost" style="margin-top:10px" data-do="addMember">＋ إضافة عضو جديد</button></div>
       <div class="card"><div class="h2">مدراء المشروع</div>${S.admins.map(p=>`<div class="list-item"><div class="av sm">${esc(uname(p)[0])}</div><div class="grow"><b>${esc(uname(p))}</b></div><span class="badge admin">مدير المشروع</span></div>`).join('')}
       <button class="btn ghost" style="margin-top:10px" data-do="addAdmin">＋ إضافة مدير للمشروع</button></div>` : ''}
     ${LIVE ? '' : `<div class="card"><div class="h2">النسخة التجريبية</div><p class="hint">البيانات هنا محفوظة على هذا الجهاز فقط للتجربة. في النسخة النهائية تُحفظ في السحابة ويراها كل الأعضاء.</p>
@@ -1015,6 +1016,7 @@ function saveSection(id){
 function formMember(s, p, addTo){
   const manage = S.sections.filter(canManage), isNew = !p;
   if (isNew && s) addTo = s.id;
+  else if (isNew && manage.length === 1) addTo = manage[0].id;
   const people = Object.entries(S.users).filter(([ph]) => ph !== me).sort((a,b) => (a[1].name||'').localeCompare(b[1].name||'', 'ar'));
   openSheet(`<div class="h2">${isNew ? 'إضافة عضو' : 'العضو وصفحاته'}</div>
     ${isNew && people.length ? `<div class="field"><label>شخص مسجّل في صفحة أخرى؟</label><select id="mPick"><option value="">شخص جديد</option>${people.map(([ph,u]) => `<option value="${esc(ph)}">${esc(u.name)}</option>`).join('')}</select></div>` : ''}
@@ -1075,7 +1077,11 @@ function sentReset(p, name, pin){
   const msg = `السلام عليكم ${name}\nرمزك السري الجديد لصفحة أعمال صالحة لأرواح أحبّتنا: ${pin}\nادخل برقم هاتفك وهذا الرمز:${APP_URL ? '\n' + APP_URL : ''}`;
   openSheet(`<div class="h2">تم تغيير الرمز</div>
     <p class="hint">الرمز الجديد لـ <b>${esc(name)}</b>: <b dir="ltr" style="font-size:20px">${esc(pin)}</b></p>
-    <a class="btn" style="display:flex;gap:8px;justify-content:center;align-items:center;text-decoration:none" href="https://wa.me/${digits(p)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${ic('wa')} أرسله له على الواتساب</a>`);
+    <a class="btn" style="display:flex;gap:8px;justify-content:center;align-items:center;text-decoration:none" href="https://wa.me/${digits(p)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${ic('wa')} أرسله له على الواتساب</a>
+    <div class="row" style="margin-top:12px"><button class="btn gold" data-do="shareMsg">مشاركة…</button>
+    <button class="btn ghost" data-do="copyMsg">نسخ الرسالة</button></div>
+    <div class="field" style="margin-top:14px"><label>نص الرسالة</label><textarea id="gText" rows="5" readonly style="line-height:1.7">${esc(msg)}</textarea></div>
+    <p class="hint">"مشاركة" تفتح لك كل التطبيقات: أي واتساب عندك، أو تليجرام، أو غيرها. اختر التطبيق ثم الشخص.</p>`);
 }
 
 /* ============ العرض ============ */
@@ -1169,6 +1175,8 @@ document.addEventListener('click', e => {
     case 'addMember': return formMember(sec(view.id), null);
     case 'saveMember': { const name = $('#mName').value.trim(), raw = (d.p && !isPA()) ? d.p : $('#mPhone').value, p = toE164(raw);
       if (!name || String(raw).replace(/\D/g,'').length < 7) return toast('اكتب الاسم ورقم الهاتف');
+      const rows = [...document.querySelectorAll('.mrow')];
+      if (!d.p && !rows.some(r => r.querySelector('.tg').classList.contains('on'))) return toast('اختر صفحة واحدة على الأقل للعضو');
       if (d.p && p !== d.p) { const old = d.p;
         if (S.users[p] && !confirmTwice(el, 'هذا الرقم مسجّل لشخص آخر، اضغط مرة أخرى للدمج')) return;
         S.users[p] = Object.assign({}, S.users[old], S.users[p]); delete S.users[old]; P.delUser(old);
@@ -1177,9 +1185,10 @@ document.addEventListener('click', e => {
         S.logs.forEach(l => { if (l.p === old) { l.p = p; P.log(l); } });
         if (S.admins.includes(old)) { S.admins = S.admins.map(a => a === old ? p : a); P.config(); } }
       if (isPA() || !S.users[p]) { S.users[p] = Object.assign({}, S.users[p], {name}); P.user(p); }
-      document.querySelectorAll('.mrow').forEach(r => { const x = sec(r.dataset.sid), on = r.querySelector('.tg').classList.contains('on'), role = r.querySelector('.mrole').value;
+      rows.forEach(r => { const x = sec(r.dataset.sid), on = r.querySelector('.tg').classList.contains('on'), role = r.querySelector('.mrole').value;
         const m = x.members.find(y => y.p === p); let ch = false;
         if (on && !m) { x.members.push({p, role}); ch = true; }
+        else if (!d.p) return; // إضافة برقم مسجّل من قبل: لا نغيّر دوره ولا نخرجه من صفحاته الأخرى
         else if (on && m.role !== role) { m.role = role; ch = true; }
         else if (!on && m) { x.members = x.members.filter(y => y.p !== p); ch = true; }
         if (ch) P.section(x); });
@@ -1188,7 +1197,7 @@ document.addEventListener('click', e => {
     case 'groupMsg': gm = {kind:'fatiha', act:'fatiha'}; return formGroup();
     case 'sendWa': return openExt('https://wa.me/?text=' + encodeURIComponent($('#gText').value));
     case 'copyMsg': { const t = $('#gText'); const v = t.value;
-      const done = () => toast('تم نسخ الرسالة. افتح الواتساب الذي تريده والصقها في الجروب');
+      const done = () => toast('تم نسخ الرسالة. افتح التطبيق الذي تريده والصقها');
       const fall = () => { t.focus(); t.select(); try { document.execCommand('copy'); done(); } catch(_) { toast('تعذّر النسخ، حدّد النص وانسخه يدوياً'); } };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done, fall); else fall();
       return; }
